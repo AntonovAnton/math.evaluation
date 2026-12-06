@@ -15,7 +15,7 @@
 <pre><code>
 BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
 11th Gen Intel Core i7-11800H 2.30GHz, 1 CPU, 16 logical and 8 physical cores
-Memory: 31.77 GB Total, 15.97 GB Available
+Memory: 31.77 GB Total, 13.54 GB Available
 .NET SDK 11.0.100
   [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
   Job-WNYEYB : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
@@ -25,18 +25,18 @@ Memory: 31.77 GB Total, 15.97 GB Available
 </code></pre>
 
 <table>
-<thead><tr><th>Method                                                </th><th>Runtime</th><th>Mean  </th><th>Error </th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Allocated</th>
+<thead><tr><th>Method                                                </th><th>Runtime</th><th>Mean  </th><th>Error </th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>&#39;MathEvaluator evaluation&#39;</td><td>.NET 10.0</td><td>745.93 ns</td><td>7.623 ns</td><td>4.536 ns</td><td>0.0458</td><td>-</td><td>1456 B</td>
-</tr><tr><td>&#39;MathEvaluator compilation&#39;</td><td>.NET 10.0</td><td>95,419.37 ns</td><td>822.523 ns</td><td>489.470 ns</td><td>0.1221</td><td>-</td><td>7500 B</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler compilation&#39;</td><td>.NET 10.0</td><td>5,703.39 ns</td><td>106.132 ns</td><td>63.158 ns</td><td>0.1907</td><td>0.1831</td><td>5952 B</td>
-</tr><tr><td>&#39;MathEvaluator invoke fn(P, r, n, d)&#39;</td><td>.NET 10.0</td><td>21.85 ns</td><td>0.492 ns</td><td>0.293 ns</td><td>0.0013</td><td>-</td><td>40 B</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler invoke fn(P, r, n, d)&#39;</td><td>.NET 10.0</td><td>22.14 ns</td><td>0.329 ns</td><td>0.196 ns</td><td>0.0013</td><td>-</td><td>40 B</td>
-</tr><tr><td>&#39;MathEvaluator evaluation&#39;</td><td>.NET 11.0</td><td>747.29 ns</td><td>15.182 ns</td><td>10.042 ns</td><td>0.0467</td><td>-</td><td>1480 B</td>
-</tr><tr><td>&#39;MathEvaluator compilation&#39;</td><td>.NET 11.0</td><td>91,088.97 ns</td><td>1,372.523 ns</td><td>907.839 ns</td><td>0.2441</td><td>0.1221</td><td>7530 B</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler compilation&#39;</td><td>.NET 11.0</td><td>5,600.85 ns</td><td>172.784 ns</td><td>114.286 ns</td><td>0.1907</td><td>0.1831</td><td>5960 B</td>
-</tr><tr><td>&#39;MathEvaluator invoke fn(P, r, n, d)&#39;</td><td>.NET 11.0</td><td>21.85 ns</td><td>0.265 ns</td><td>0.175 ns</td><td>0.0013</td><td>-</td><td>40 B</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler invoke fn(P, r, n, d)&#39;</td><td>.NET 11.0</td><td>22.23 ns</td><td>0.507 ns</td><td>0.335 ns</td><td>0.0013</td><td>-</td><td>40 B</td>
+</thead><tbody><tr><td>&#39;MathEvaluator evaluation&#39;</td><td>.NET 10.0</td><td>803.69 ns</td><td>17.031 ns</td><td>10.135 ns</td><td>0.0410</td><td>0.0019</td><td>0.0019</td><td>1456 B</td>
+</tr><tr><td>&#39;MathEvaluator compilation&#39;</td><td>.NET 10.0</td><td>93,109.74 ns</td><td>922.485 ns</td><td>482.477 ns</td><td>0.2441</td><td>0.1221</td><td>-</td><td>7509 B</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler compilation&#39;</td><td>.NET 10.0</td><td>5,447.48 ns</td><td>73.107 ns</td><td>43.505 ns</td><td>0.1602</td><td>0.1526</td><td>-</td><td>5952 B</td>
+</tr><tr><td>&#39;MathEvaluator invoke fn(P, r, n, d)&#39;</td><td>.NET 10.0</td><td>23.30 ns</td><td>0.349 ns</td><td>0.231 ns</td><td>0.0013</td><td>0.0001</td><td>0.0001</td><td>-</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler invoke fn(P, r, n, d)&#39;</td><td>.NET 10.0</td><td>24.35 ns</td><td>0.367 ns</td><td>0.192 ns</td><td>0.0014</td><td>0.0001</td><td>0.0001</td><td>133 B</td>
+</tr><tr><td>&#39;MathEvaluator evaluation&#39;</td><td>.NET 11.0</td><td>820.86 ns</td><td>44.063 ns</td><td>26.221 ns</td><td>0.0410</td><td>0.0019</td><td>0.0019</td><td>1480 B</td>
+</tr><tr><td>&#39;MathEvaluator compilation&#39;</td><td>.NET 11.0</td><td>88,913.36 ns</td><td>1,784.614 ns</td><td>1,180.412 ns</td><td>0.2441</td><td>0.1221</td><td>-</td><td>7649 B</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler compilation&#39;</td><td>.NET 11.0</td><td>5,504.18 ns</td><td>127.154 ns</td><td>75.667 ns</td><td>0.1602</td><td>0.1526</td><td>-</td><td>5960 B</td>
+</tr><tr><td>&#39;MathEvaluator invoke fn(P, r, n, d)&#39;</td><td>.NET 11.0</td><td>25.56 ns</td><td>0.786 ns</td><td>0.468 ns</td><td>0.0010</td><td>-</td><td>-</td><td>40 B</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler invoke fn(P, r, n, d)&#39;</td><td>.NET 11.0</td><td>25.19 ns</td><td>0.900 ns</td><td>0.535 ns</td><td>0.0010</td><td>-</td><td>-</td><td>40 B</td>
 </tr></tbody></table>
 </body>
 </html>

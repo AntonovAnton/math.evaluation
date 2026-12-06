@@ -358,7 +358,8 @@ public class MathContext
     /// <exception cref="NotSupportedException"></exception>
     [RequiresUnreferencedCode("Binding property requires reflection which may access trimmed members")]
     private void BindProperty(
-        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.Interfaces)] Type propertyType, string key,
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.Interfaces)]
+        Type propertyType, string key,
         object? value)
     {
         if (value == null)
@@ -388,15 +389,15 @@ public class MathContext
                 BindAsyncFunction(boolAsyncFn, key);
                 break;
             default:
+            {
+                if (RuntimeFeature.IsDynamicCodeSupported && propertyType.IsNumberBaseType())
                 {
-                    if (RuntimeFeature.IsDynamicCodeSupported && propertyType.IsNumberBaseType())
-                    {
-                        BindConstant((dynamic)value, key);
-                        return;
-                    }
-
-                    throw propertyType.CreateNotSupportedException(key);
+                    BindConstant((dynamic)value, key);
+                    return;
                 }
+
+                throw propertyType.CreateNotSupportedException(key);
+            }
         }
     }
 

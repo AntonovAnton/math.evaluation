@@ -1,10 +1,11 @@
 #if NET11_0_OR_GREATER
+
 namespace MathEvaluation;
 
 public partial class MathExpression
 {
     /// <summary>The method that evaluates the generic complex number, it's <see cref="EvaluateComplex{T}(ref int, int, char?, char?, int, bool)" />.</summary>
-    private delegate TResult EvaluateFn<TResult>(MathExpression mathExpression, ref int i, int depth, char? separator, char? closingSymbol,
+    private delegate TResult EvaluateFn<out TResult>(MathExpression mathExpression, ref int i, int depth, char? separator, char? closingSymbol,
         int precedence, bool isOperand);
 
     /// <summary>
@@ -235,18 +236,18 @@ public partial class MathExpression
     /// <exception cref="NotSupportedException" />
     private static void ThrowIfGenericComplex<TResult>(bool hasComplexFn, string methodName)
     {
-        if (!hasComplexFn && typeof(TResult).IsGenericType && typeof(TResult).GetGenericTypeDefinition() == typeof(Complex<>))
-        {
-            var t = typeof(TResult).GetGenericArguments()[0].Name;
-            throw new NotSupportedException($"Use the {methodName}<{t}> method for the Complex<{t}> type.");
-        }
+        if (hasComplexFn || !typeof(TResult).IsGenericType || typeof(TResult).GetGenericTypeDefinition() != typeof(Complex<>))
+            return;
+
+        var t = typeof(TResult).GetGenericArguments()[0].Name;
+        throw new NotSupportedException($"Use the {methodName}<{t}> method for the Complex<{t}> type.");
     }
 
     private static class ComplexFns<T>
         where T : struct, IFloatingPointIeee754<T>, IMinMaxValue<T>
     {
         internal static readonly EvaluateFn<Complex<T>> Evaluate =
-            static (MathExpression mathExpression, ref int i, int depth, char? separator, char? closingSymbol, int precedence, bool isOperand)
+            static (mathExpression, ref i, depth, separator, closingSymbol, precedence, isOperand)
                 => mathExpression.EvaluateComplex<T>(ref i, depth, separator, closingSymbol, precedence, isOperand);
 
         internal static readonly ComplexOperators<Complex<T>> Operators = new(
@@ -270,4 +271,5 @@ public partial class MathExpression
 /// <param name="Modulo">Divides the real parts and returns the remainder, the imaginary parts have to be zero.</param>
 /// <typeparam name="TResult">The <see cref="Complex{T}" /> type.</typeparam>
 internal sealed record ComplexOperators<TResult>(Func<TResult, TResult, TResult> Pow, Func<TResult, TResult, TResult> Modulo);
+
 #endif

@@ -1,4 +1,5 @@
-﻿#pragma warning disable IDE0130 // Namespace does not match folder structure
+﻿// ReSharper disable MoveLocalFunctionAfterJumpStatement
+#pragma warning disable IDE0130 // Namespace does not match folder structure
 // ReSharper disable once CheckNamespace
 namespace MathEvaluation.Context;
 #pragma warning restore IDE0130 // Namespace does not match folder structure

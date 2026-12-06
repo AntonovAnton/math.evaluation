@@ -15,7 +15,7 @@
 <pre><code>
 BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
 11th Gen Intel Core i7-11800H 2.30GHz, 1 CPU, 16 logical and 8 physical cores
-Memory: 31.77 GB Total, 15.97 GB Available
+Memory: 31.77 GB Total, 13.54 GB Available
 .NET SDK 11.0.100
   [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
   Job-WNYEYB : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
@@ -26,20 +26,20 @@ Memory: 31.77 GB Total, 15.97 GB Available
 </code></pre>
 
 <table>
-<thead><tr><th>Method                                                </th><th>Runtime </th><th>Mean</th><th>Error</th><th>StdDev</th><th>Gen0</th><th>Allocated</th>
+<thead><tr><th>Method                                                </th><th>Runtime </th><th>Mean</th><th>Error</th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>&#39;MathEvaluator: &quot;Sin(pi/6) + Cos(pi/3)&quot;&#39;</td><td>.NET 10.0</td><td>349.0 ns</td><td>2.97 ns</td><td>1.97 ns</td><td>0.0033</td><td>112 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 10.0</td><td>348.8 ns</td><td>2.34 ns</td><td>1.55 ns</td><td>0.0234</td><td>736 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 10.0</td><td>452.1 ns</td><td>3.42 ns</td><td>2.26 ns</td><td>0.0286</td><td>896 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;A != B &amp;&amp; !C ^ -2.9 &gt;= -12.9 + 0.1 / 0.01&quot;&#39;</td><td>.NET 10.0</td><td>855.4 ns</td><td>3.73 ns</td><td>2.22 ns</td><td>0.0286</td><td>896 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;Sin(pi/6) + Cos(pi/3)&quot;&#39;</td><td>.NET 11.0</td><td>346.9 ns</td><td>1.70 ns</td><td>0.89 ns</td><td>0.0043</td><td>136 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 11.0</td><td>361.3 ns</td><td>1.52 ns</td><td>1.00 ns</td><td>0.0243</td><td>760 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 11.0</td><td>457.1 ns</td><td>3.76 ns</td><td>2.49 ns</td><td>0.0291</td><td>920 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;A != B &amp;&amp; !C ^ -2.9 &gt;= -12.9 + 0.1 / 0.01&quot;&#39;</td><td>.NET 11.0</td><td>825.4 ns</td><td>7.45 ns</td><td>4.93 ns</td><td>0.0286</td><td>920 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;Sin(pi/6) + Cos(pi/3)&quot;&#39;</td><td>NativeAOT 10.0</td><td>446.3 ns</td><td>2.30 ns</td><td>1.52 ns</td><td>0.0033</td><td>112 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>NativeAOT 10.0</td><td>464.9 ns</td><td>3.02 ns</td><td>1.58 ns</td><td>0.0234</td><td>736 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;A or not B and (C or B)&quot;&#39;</td><td>NativeAOT 10.0</td><td>620.3 ns</td><td>7.39 ns</td><td>4.89 ns</td><td>0.0286</td><td>896 B</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;A != B &amp;&amp; !C ^ -2.9 &gt;= -12.9 + 0.1 / 0.01&quot;&#39;</td><td>NativeAOT 10.0</td><td>1,084.9 ns</td><td>4.74 ns</td><td>3.13 ns</td><td>0.0286</td><td>896 B</td>
+</thead><tbody><tr><td>&#39;MathEvaluator: &quot;Sin(pi/6) + Cos(pi/3)&quot;&#39;</td><td>.NET 10.0</td><td>370.8 ns</td><td>4.76 ns</td><td>2.84 ns</td><td>0.0029</td><td>-</td><td>-</td><td>112 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 10.0</td><td>380.7 ns</td><td>11.18 ns</td><td>7.39 ns</td><td>0.0205</td><td>0.0010</td><td>0.0010</td><td>736 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 10.0</td><td>467.4 ns</td><td>18.07 ns</td><td>11.95 ns</td><td>0.0257</td><td>0.0019</td><td>0.0019</td><td>896 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;A != B &amp;&amp; !C ^ -2.9 &gt;= -12.9 + 0.1 / 0.01&quot;&#39;</td><td>.NET 10.0</td><td>850.1 ns</td><td>8.94 ns</td><td>5.91 ns</td><td>0.0324</td><td>-</td><td>-</td><td>896 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;Sin(pi/6) + Cos(pi/3)&quot;&#39;</td><td>.NET 11.0</td><td>361.4 ns</td><td>3.60 ns</td><td>2.14 ns</td><td>0.0033</td><td>-</td><td>-</td><td>136 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 11.0</td><td>376.6 ns</td><td>3.53 ns</td><td>2.10 ns</td><td>0.0248</td><td>0.0010</td><td>0.0010</td><td>760 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 11.0</td><td>489.6 ns</td><td>25.73 ns</td><td>17.02 ns</td><td>0.0253</td><td>0.0010</td><td>0.0010</td><td>920 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;A != B &amp;&amp; !C ^ -2.9 &gt;= -12.9 + 0.1 / 0.01&quot;&#39;</td><td>.NET 11.0</td><td>860.3 ns</td><td>21.77 ns</td><td>14.40 ns</td><td>0.0286</td><td>0.0019</td><td>0.0019</td><td>920 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;Sin(pi/6) + Cos(pi/3)&quot;&#39;</td><td>NativeAOT 10.0</td><td>442.8 ns</td><td>5.91 ns</td><td>3.91 ns</td><td>0.0029</td><td>-</td><td>-</td><td>112 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>NativeAOT 10.0</td><td>503.9 ns</td><td>12.28 ns</td><td>8.12 ns</td><td>0.0191</td><td>-</td><td>-</td><td>736 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;A or not B and (C or B)&quot;&#39;</td><td>NativeAOT 10.0</td><td>653.9 ns</td><td>7.26 ns</td><td>4.80 ns</td><td>0.0238</td><td>-</td><td>-</td><td>896 B</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;A != B &amp;&amp; !C ^ -2.9 &gt;= -12.9 + 0.1 / 0.01&quot;&#39;</td><td>NativeAOT 10.0</td><td>1,084.8 ns</td><td>19.14 ns</td><td>12.66 ns</td><td>0.0229</td><td>-</td><td>-</td><td>896 B</td>
 </tr></tbody></table>
 </body>
 </html>

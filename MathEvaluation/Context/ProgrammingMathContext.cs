@@ -1,4 +1,5 @@
-﻿namespace MathEvaluation.Context;
+﻿// ReSharper disable MoveLocalFunctionAfterJumpStatement
+namespace MathEvaluation.Context;
 
 /// <summary>
 ///     The base programming math context supports floor division '//', uses '**' notation for exponentiation, and '%' for

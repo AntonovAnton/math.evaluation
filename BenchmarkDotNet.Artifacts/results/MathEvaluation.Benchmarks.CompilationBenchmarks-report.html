@@ -15,7 +15,7 @@
 <pre><code>
 BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
 11th Gen Intel Core i7-11800H 2.30GHz, 1 CPU, 16 logical and 8 physical cores
-Memory: 31.77 GB Total, 15.97 GB Available
+Memory: 31.77 GB Total, 13.54 GB Available
 .NET SDK 11.0.100
   [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
   Job-WNYEYB : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
@@ -27,14 +27,14 @@ Memory: 31.77 GB Total, 15.97 GB Available
 <table>
 <thead><tr><th>Method                                                     </th><th>Runtime</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>&#39;MathEvaluator: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 10.0</td><td>127.183 μs</td><td>5.2423 μs</td><td>3.4674 μs</td><td>0.2441</td><td>-</td><td>12.56 KB</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 10.0</td><td>7.796 μs</td><td>0.3772 μs</td><td>0.2495 μs</td><td>0.2060</td><td>0.1984</td><td>6.46 KB</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 10.0</td><td>134.919 μs</td><td>2.1322 μs</td><td>1.4103 μs</td><td>-</td><td>-</td><td>6.99 KB</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 10.0</td><td>4.011 μs</td><td>0.1165 μs</td><td>0.0771 μs</td><td>0.0992</td><td>0.0916</td><td>3.19 KB</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 11.0</td><td>120.369 μs</td><td>0.9493 μs</td><td>0.5649 μs</td><td>0.2441</td><td>-</td><td>12.58 KB</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 11.0</td><td>7.287 μs</td><td>0.0828 μs</td><td>0.0547 μs</td><td>0.2060</td><td>0.1984</td><td>6.49 KB</td>
-</tr><tr><td>&#39;MathEvaluator: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 11.0</td><td>129.360 μs</td><td>3.5320 μs</td><td>2.1018 μs</td><td>-</td><td>-</td><td>7.02 KB</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 11.0</td><td>4.003 μs</td><td>0.0725 μs</td><td>0.0479 μs</td><td>0.0992</td><td>0.0916</td><td>3.22 KB</td>
+</thead><tbody><tr><td>&#39;MathEvaluator: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 10.0</td><td>124.628 μs</td><td>1.6453 μs</td><td>1.0883 μs</td><td>0.2441</td><td>-</td><td>12.56 KB</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 10.0</td><td>7.031 μs</td><td>0.0504 μs</td><td>0.0300 μs</td><td>0.1755</td><td>0.1678</td><td>6.46 KB</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 10.0</td><td>135.299 μs</td><td>4.7432 μs</td><td>3.1373 μs</td><td>-</td><td>-</td><td>6.99 KB</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 10.0</td><td>3.761 μs</td><td>0.0438 μs</td><td>0.0261 μs</td><td>0.0877</td><td>0.0839</td><td>3.19 KB</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 11.0</td><td>121.582 μs</td><td>1.7861 μs</td><td>0.9341 μs</td><td>0.2441</td><td>0.1221</td><td>12.59 KB</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: &quot;A or not B and (C or B)&quot;&#39;</td><td>.NET 11.0</td><td>7.123 μs</td><td>0.1658 μs</td><td>0.1097 μs</td><td>0.1755</td><td>0.1678</td><td>6.49 KB</td>
+</tr><tr><td>&#39;MathEvaluator: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 11.0</td><td>124.872 μs</td><td>1.2729 μs</td><td>0.7575 μs</td><td>-</td><td>-</td><td>7.02 KB</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: &quot;Sin(a) + Cos(b)&quot;&#39;</td><td>.NET 11.0</td><td>3.648 μs</td><td>0.1688 μs</td><td>0.1004 μs</td><td>0.0877</td><td>0.0839</td><td>3.22 KB</td>
 </tr></tbody></table>
 </body>
 </html>

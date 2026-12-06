@@ -132,33 +132,27 @@ public static class StringExtensions
             => new MathExpression(mathString, context, provider).EvaluateBoolean(parameters);
 
         /// <inheritdoc cref="extension(string).Evaluate(MathParameters?, MathContext?, IFormatProvider?)" />
-        [Obsolete("Use Evaluate<Complex>() instead.")]
         public Complex EvaluateComplex() => new MathExpression(mathString).Evaluate<Complex>();
 
         /// <inheritdoc cref="extension(string).Evaluate(MathParameters?, MathContext?, IFormatProvider?)" />
-        [Obsolete("Use Evaluate<Complex>(context, provider) instead.")]
         public Complex EvaluateComplex(MathContext? context, IFormatProvider? provider = null)
             => new MathExpression(mathString, context, provider).Evaluate<Complex>();
 
         /// <inheritdoc cref="extension(string).Evaluate(MathParameters?, MathContext?, IFormatProvider?)" />
         /// <exception cref="NotSupportedException">parameters</exception>
-        [Obsolete("Use Evaluate<Complex>(parameters, context, provider) instead.")]
         [RequiresUnreferencedCode("Binding object as parameters requires reflection which may access trimmed members")]
         public Complex EvaluateComplex(object parameters, MathContext? context = null, IFormatProvider? provider = null)
             => new MathExpression(mathString, context, provider).Evaluate<Complex>(parameters);
 
         /// <inheritdoc cref="extension(string).Evaluate(MathParameters?, MathContext?, IFormatProvider?)" />
-        [Obsolete("Use Evaluate<Complex>(parameters, context, provider) instead.")]
         public Complex EvaluateComplex(IDictionary<string, Complex> parameters, MathContext? context = null, IFormatProvider? provider = null)
             => new MathExpression(mathString, context, provider).Evaluate(parameters);
 
         /// <inheritdoc cref="extension(string).Evaluate(MathParameters?, MathContext?, IFormatProvider?)" />
-        [Obsolete("Use Evaluate<Complex>(parameters, context, provider) instead.")]
         public Complex EvaluateComplex(IDictionary<string, object> parameters, MathContext? context = null, IFormatProvider? provider = null)
             => new MathExpression(mathString, context, provider).Evaluate<Complex>(parameters);
 
         /// <inheritdoc cref="extension(string).Evaluate(MathParameters?, MathContext?, IFormatProvider?)" />
-        [Obsolete("Use Evaluate<Complex>(parameters, context, provider) instead.")]
         public Complex EvaluateComplex(MathParameters? parameters, MathContext? context = null, IFormatProvider? provider = null)
             => new MathExpression(mathString, context, provider).Evaluate<Complex>(parameters);
 

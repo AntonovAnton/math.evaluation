@@ -72,7 +72,7 @@ internal class MathExpressionVariable : MathEntity
         i += Key.Length;
 
         // If the variable is not already assigned by the statements, add it.
-        mathExpression.Statements ??= new();
+        mathExpression.Statements ??= new ExpressionStatements();
         if (!mathExpression.Statements.TryGetVariable(Key, out var parameterExpression))
         {
             using var varMathExpression = new MathExpression(_mathString, mathExpression.Context, mathExpression.Provider);

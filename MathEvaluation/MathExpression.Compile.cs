@@ -336,7 +336,7 @@ public partial class MathExpression
         if (expression.IsDefault<TResult>())
             MathString.ThrowExceptionIfNotEvaluated(isOperand, start, i);
 
-        return expression.Reduce();
+        return expression;
     }
 
     [RequiresUnreferencedCode("Building expressions requires reflection which may access trimmed properties")]

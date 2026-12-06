@@ -50,14 +50,14 @@ Every call parses a math expression string never seen before (the constant `1000
 
 | Rank | Library | .NET 10.0 | .NET 11.0 | Allocated | Relative |
 |-----:|---------|----------:|----------:|----------:|---------:|
-| 1 | **MathEvaluator** ² | **706.4 ns** | **709.5 ns** | **896 B** | **1.00x** |
-| 2 | NTDLS.ExpressionParser | 942.9 ns | 838.1 ns | 1,208 B | 1.34x |
-| 3 | xFunc | 2,391.5 ns | 2,408.3 ns | 1,960 B | 3.39x |
-| 4 | NCalc | 2,947.0 ns | 2,896.0 ns | 4,112 B | 4.17x |
-| 5 | NoStringEvaluating | 18,192.0 ns | 20,664.5 ns | 3,152 B | 25.8x |
-| 6 | CalcExpr.NET | 337,508.0 ns | 331,436.8 ns | 339,704 B | 478x |
-| 7 | Jace ¹ | 1,397,236.5 ns | 1,303,645.4 ns | 27,836 B | 1,978x |
-| 8 | Flee ¹ | 3,433,214.0 ns | 3,424,403.7 ns | 107,647 B | 4,861x |
+| 1 | **MathEvaluator** ² | **736.4 ns** | **702.1 ns** | **896 B** | **1.00x** |
+| 2 | NTDLS.ExpressionParser | 1,006.7 ns | 864.2 ns | 1,208 B | 1.37x |
+| 3 | NCalc | 2,339.3 ns | 2,274.7 ns | 2,000 B | 3.18x |
+| 4 | xFunc | 2,419.8 ns | 2,363.3 ns | 1,960 B | 3.29x |
+| 5 | NoStringEvaluating | 19,094.5 ns | 18,508.0 ns | 3,152 B | 25.94x |
+| 6 | CalcExpr.NET | 346,137.2 ns | 325,333.1 ns | 339,250 B | 470x |
+| 7 | Jace ¹ | 1,369,268.5 ns | 1,255,587.6 ns | 27,836 B | 1,860x |
+| 8 | Flee ¹ | 3,436,850.4 ns | 3,361,408.4 ns | 107,630 B | 4,669x |
 
 #### Evaluate one expression many times
 
@@ -65,16 +65,16 @@ Each library parses (or compiles) the expression once, then only the evaluation 
 
 | Rank | Library | .NET 10.0 | .NET 11.0 | Allocated | Relative |
 |-----:|---------|----------:|----------:|----------:|---------:|
-| 1 | **MathEvaluator** (compiled) | **1.81 ns** | **1.82 ns** | **-** | **1.00x** |
-| 1 | **MathEvaluator.FastExpressionCompiler** (compiled) | **1.82 ns** | **1.81 ns** | **-** | **1.00x** |
-| 1 | NCalc.LambdaCompilation (compiled) | 1.82 ns | 1.87 ns | - | 1.00x |
-| 2 | NTDLS.ExpressionParser | 57.26 ns | 54.22 ns | - | 31.6x |
-| 3 | Flee ¹ | 70.51 ns | 64.83 ns | - | 38.9x |
-| 4 | NoStringEvaluating | 144.10 ns | 162.54 ns | - | 79.6x |
-| 5 | xFunc | 204.83 ns | 192.83 ns | 288 B | 113x |
-| 5 | Jace ¹ | 207.14 ns | 191.44 ns | 624 B | 114x |
-| 6 | CalcExpr.NET | 355.38 ns | 349.45 ns | 720 B | 196x |
-| 7 | NCalc | 754.94 ns | 748.65 ns | 1,912 B | 417x |
+| 1 | **MathEvaluator** (compiled) | **1.808 ns** | **1.806 ns** | **-** | **1.00x** |
+| 1 | **MathEvaluator.FastExpressionCompiler** (compiled) | **1.826 ns** | **1.810 ns** | **-** | **1.00x** |
+| 1 | NCalc.LambdaCompilation (compiled) | 1.809 ns | 1.813 ns | - | 1.00x |
+| 2 | NTDLS.ExpressionParser | 57.155 ns | 54.062 ns | - | 31.6x |
+| 3 | Flee ¹ | 90.181 ns | 91.243 ns | - | 49.9x |
+| 4 | NoStringEvaluating | 142.089 ns | 143.313 ns | - | 78.6x |
+| 5 | Jace ¹ | 198.359 ns | 185.562 ns | 624 B | 109.7x |
+| 5 | xFunc | 202.031 ns | 194.190 ns | 1,056 B | 111.7x |
+| 6 | CalcExpr.NET | 354.506 ns | 339.387 ns | 720 B | 196x |
+| 7 | NCalc | 436.743 ns | 424.997 ns | 296 B | 241.5x |
 
 A compiled delegate is a plain .NET method, so the compiling libraries perform the same once compiled; they differ in how long compiling takes.
 
@@ -84,11 +84,11 @@ Only libraries that compile expressions to delegates. **Compile** is the time to
 
 | Rank | Library | Compile<br>.NET 10.0 | Compile<br>.NET 11.0 | Compile + first call<br>.NET 10.0 | Compile + first call<br>.NET 11.0 | Allocated |
 |-----:|---------|----------:|----------:|----------:|----------:|----------:|
-| 1 | **MathEvaluator.FastExpressionCompiler** | **6.4 μs** | **5.4 μs** | **112.3 μs** | **107.2 μs** | **4.1 KB** |
-| 2 | NCalc.LambdaCompilation | 7.9 μs | 7.2 μs | 116.6 μs | 110.1 μs | 4.5 KB |
-| 3 | Flee ¹ | 74.5 μs | 72.3 μs | 3,461.7 μs | 3,454.8 μs | 105.0 KB |
-| 4 | **MathEvaluator** | **113.8 μs** | **108.2 μs** | **114.1 μs** | **107.5 μs** | **8.4 KB** |
-| 5 | Jace ¹ | 1,421.0 μs | 1,302.1 μs | 1,419.6 μs | 1,302.3 μs | 26.4 KB |
+| 1 | **MathEvaluator.FastExpressionCompiler** | **5.386 μs** | **5.199 μs** | **109.420 μs** | **102.643 μs** | **4.1 KB** |
+| 2 | NCalc.LambdaCompilation | 6.635 μs | 6.756 μs | 113.506 μs | 106.168 μs | 3.9 KB |
+| 3 | Flee ¹ | 73.904 μs | 71.851 μs | 3,344.160 μs | 3,345.003 μs | 105.0 KB |
+| 4 | **MathEvaluator** | **115.201 μs** | **107.608 μs** | **114.800 μs** | **107.350 μs** | **8.4 KB** |
+| 5 | Jace ¹ | 1,352.126 μs | 1,251.979 μs | 1,360.282 μs | 1,253.479 μs | 26.3 KB |
 
 MathEvaluator.FastExpressionCompiler gets a delegate **~18x faster** than the built-in `LambdaExpression.Compile()`. Including the first call, the JIT compilation of the generated code takes most of the time, so the compiling libraries end up close.
 

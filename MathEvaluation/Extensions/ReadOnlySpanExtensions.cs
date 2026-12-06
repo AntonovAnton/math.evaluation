@@ -125,6 +125,7 @@ internal static class ReadOnlySpanExtensions
         }
 
 #if NET11_0_OR_GREATER
+
         /// <summary>Parses a generic complex number, format: a + bi. The parts are parsed as <typeparamref name="T" />.</summary>
         /// <typeparam name="T">The type of the real and imaginary parts.</typeparam>
         /// <param name="numberFormat">The number format.</param>
@@ -146,6 +147,7 @@ internal static class ReadOnlySpanExtensions
             i++;
             return new Complex<T>(T.Zero, number);
         }
+
 #endif
 
         /// <summary>Gets the number string.</summary>

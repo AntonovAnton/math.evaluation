@@ -1,6 +1,7 @@
 ﻿// ReSharper disable BuiltInTypeReferenceStyleForMemberAccess
 // ReSharper disable PreferConcreteValueOverDefault
 
+#pragma warning disable IDE0049
 namespace MathEvaluation.Context;
 
 /// <summary>

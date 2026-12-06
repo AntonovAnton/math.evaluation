@@ -52,7 +52,7 @@ internal abstract class MathEntity : IMathEntity
 #endif
 
         if (conversionType == typeof(Complex))
-            return new Complex(Convert.ToDouble(value), 0d);
+            return new Complex(Convert.ToDouble(value, CultureInfo.InvariantCulture), 0d);
 
         var result = value switch
         {
@@ -89,7 +89,7 @@ internal abstract class MathEntity : IMathEntity
 #if NET11_0_OR_GREATER
             Decimal32 or Decimal64 or Decimal128 or BFloat16 or Half => CreateNumber<double>(value),
 #endif
-            _ => Convert.ToDouble(value)
+            _ => Convert.ToDouble(value, CultureInfo.InvariantCulture)
         };
 
     /// <summary>
@@ -192,7 +192,7 @@ internal abstract class MathEntity : IMathEntity
         if (expression.Type == typeof(bool))
             return Expression.Condition(expression, Expression.Constant(TResult.One, typeof(TResult)), Expression.Constant(TResult.Zero, typeof(TResult)));
 
-        return Expression.Convert(expression, typeof(TResult)).Reduce();
+        return Expression.Convert(expression, typeof(TResult));
     }
 
 #if NET11_0_OR_GREATER

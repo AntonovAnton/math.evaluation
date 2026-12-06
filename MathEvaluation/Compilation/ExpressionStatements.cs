@@ -8,7 +8,7 @@ namespace MathEvaluation.Compilation;
 /// </summary>
 internal sealed class ExpressionStatements
 {
-#if NET9_0_OR_GREATER 
+#if NET9_0_OR_GREATER
     private readonly OrderedDictionary<string, Statement> _statements = [];
 #else
     private readonly System.Collections.Specialized.OrderedDictionary _statements = new(StringComparer.Ordinal);

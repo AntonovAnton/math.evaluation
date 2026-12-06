@@ -15,7 +15,7 @@
 <pre><code>
 BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
 11th Gen Intel Core i7-11800H 2.30GHz, 1 CPU, 16 logical and 8 physical cores
-Memory: 31.77 GB Total, 15.97 GB Available
+Memory: 31.77 GB Total, 13.54 GB Available
 .NET SDK 11.0.100
   [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
   Job-GVKUBM : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
@@ -25,28 +25,28 @@ Memory: 31.77 GB Total, 15.97 GB Available
 </code></pre>
 
 <table>
-<thead><tr><th>Method                        </th><th>Runtime</th><th>Mean</th><th>Ratio</th><th>Rank</th><th>Gen0</th><th>Allocated</th>
+<thead><tr><th>Method                        </th><th>Runtime</th><th>Mean</th><th>Ratio</th><th>Rank</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>MathEvaluator</td><td>.NET 10.0</td><td>1.811 ns</td><td>1.00</td><td>1</td><td>-</td><td>-</td>
-</tr><tr><td>NCalc.LambdaCompilation</td><td>.NET 10.0</td><td>1.818 ns</td><td>1.00</td><td>1</td><td>-</td><td>-</td>
-</tr><tr><td>MathEvaluator.FastExpressionCompiler</td><td>.NET 10.0</td><td>1.818 ns</td><td>1.00</td><td>1</td><td>-</td><td>-</td>
-</tr><tr><td>NTDLS.ExpressionParser</td><td>.NET 10.0</td><td>57.257 ns</td><td>31.61</td><td>2</td><td>-</td><td>-</td>
-</tr><tr><td>Flee</td><td>.NET 10.0</td><td>70.514 ns</td><td>38.93</td><td>3</td><td>-</td><td>-</td>
-</tr><tr><td>NoStringEvaluating</td><td>.NET 10.0</td><td>144.104 ns</td><td>79.56</td><td>4</td><td>-</td><td>-</td>
-</tr><tr><td>xFunc</td><td>.NET 10.0</td><td>204.831 ns</td><td>113.09</td><td>5</td><td>0.0090</td><td>288 B</td>
-</tr><tr><td>Jace</td><td>.NET 10.0</td><td>207.140 ns</td><td>114.36</td><td>5</td><td>0.0200</td><td>624 B</td>
-</tr><tr><td>CalcExpr.NET</td><td>.NET 10.0</td><td>355.379 ns</td><td>196.21</td><td>6</td><td>0.0229</td><td>720 B</td>
-</tr><tr><td>NCalc</td><td>.NET 10.0</td><td>754.936 ns</td><td>416.80</td><td>7</td><td>0.0605</td><td>1912 B</td>
-</tr><tr><td>MathEvaluator.FastExpressionCompiler</td><td>.NET 11.0</td><td>1.812 ns</td><td>1.00</td><td>1</td><td>-</td><td>-</td>
-</tr><tr><td>MathEvaluator</td><td>.NET 11.0</td><td>1.817 ns</td><td>1.00</td><td>1</td><td>-</td><td>-</td>
-</tr><tr><td>NCalc.LambdaCompilation</td><td>.NET 11.0</td><td>1.873 ns</td><td>1.03</td><td>1</td><td>-</td><td>-</td>
-</tr><tr><td>NTDLS.ExpressionParser</td><td>.NET 11.0</td><td>54.217 ns</td><td>29.84</td><td>2</td><td>-</td><td>-</td>
-</tr><tr><td>Flee</td><td>.NET 11.0</td><td>64.831 ns</td><td>35.68</td><td>3</td><td>-</td><td>-</td>
-</tr><tr><td>NoStringEvaluating</td><td>.NET 11.0</td><td>162.544 ns</td><td>89.46</td><td>4</td><td>-</td><td>-</td>
-</tr><tr><td>Jace</td><td>.NET 11.0</td><td>191.440 ns</td><td>105.37</td><td>5</td><td>0.0200</td><td>624 B</td>
-</tr><tr><td>xFunc</td><td>.NET 11.0</td><td>192.829 ns</td><td>106.13</td><td>5</td><td>0.0090</td><td>288 B</td>
-</tr><tr><td>CalcExpr.NET</td><td>.NET 11.0</td><td>349.445 ns</td><td>192.33</td><td>6</td><td>0.0229</td><td>720 B</td>
-</tr><tr><td>NCalc</td><td>.NET 11.0</td><td>748.647 ns</td><td>412.05</td><td>7</td><td>0.0605</td><td>1912 B</td>
+</thead><tbody><tr><td>MathEvaluator</td><td>.NET 10.0</td><td>1.808 ns</td><td>1.00</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>NCalc.LambdaCompilation</td><td>.NET 10.0</td><td>1.809 ns</td><td>1.00</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>MathEvaluator.FastExpressionCompiler</td><td>.NET 10.0</td><td>1.826 ns</td><td>1.01</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>NTDLS.ExpressionParser</td><td>.NET 10.0</td><td>57.155 ns</td><td>31.61</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Flee</td><td>.NET 10.0</td><td>90.181 ns</td><td>49.88</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>NoStringEvaluating</td><td>.NET 10.0</td><td>142.089 ns</td><td>78.58</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Jace</td><td>.NET 10.0</td><td>198.359 ns</td><td>109.70</td><td>5</td><td>0.0339</td><td>-</td><td>-</td><td>624 B</td>
+</tr><tr><td>xFunc</td><td>.NET 10.0</td><td>202.031 ns</td><td>111.73</td><td>5</td><td>0.0093</td><td>0.0005</td><td>0.0005</td><td>1056 B</td>
+</tr><tr><td>CalcExpr.NET</td><td>.NET 10.0</td><td>354.506 ns</td><td>196.06</td><td>6</td><td>0.0190</td><td>-</td><td>-</td><td>720 B</td>
+</tr><tr><td>NCalc</td><td>.NET 10.0</td><td>436.743 ns</td><td>241.54</td><td>7</td><td>0.0078</td><td>-</td><td>-</td><td>296 B</td>
+</tr><tr><td>MathEvaluator</td><td>.NET 11.0</td><td>1.806 ns</td><td>1.00</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>MathEvaluator.FastExpressionCompiler</td><td>.NET 11.0</td><td>1.810 ns</td><td>1.00</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>NCalc.LambdaCompilation</td><td>.NET 11.0</td><td>1.813 ns</td><td>1.00</td><td>1</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>NTDLS.ExpressionParser</td><td>.NET 11.0</td><td>54.062 ns</td><td>29.94</td><td>2</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Flee</td><td>.NET 11.0</td><td>91.243 ns</td><td>50.53</td><td>3</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>NoStringEvaluating</td><td>.NET 11.0</td><td>143.313 ns</td><td>79.37</td><td>4</td><td>-</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>Jace</td><td>.NET 11.0</td><td>185.562 ns</td><td>102.77</td><td>5</td><td>0.0332</td><td>0.0002</td><td>0.0002</td><td>624 B</td>
+</tr><tr><td>xFunc</td><td>.NET 11.0</td><td>194.190 ns</td><td>107.55</td><td>5</td><td>0.0107</td><td>0.0005</td><td>0.0005</td><td>288 B</td>
+</tr><tr><td>CalcExpr.NET</td><td>.NET 11.0</td><td>339.387 ns</td><td>187.97</td><td>6</td><td>0.0200</td><td>0.0010</td><td>0.0010</td><td>720 B</td>
+</tr><tr><td>NCalc</td><td>.NET 11.0</td><td>424.997 ns</td><td>235.38</td><td>7</td><td>0.0078</td><td>-</td><td>-</td><td>296 B</td>
 </tr></tbody></table>
 </body>
 </html>

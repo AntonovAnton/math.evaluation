@@ -15,7 +15,7 @@
 <pre><code>
 BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
 11th Gen Intel Core i7-11800H 2.30GHz, 1 CPU, 16 logical and 8 physical cores
-Memory: 31.77 GB Total, 15.97 GB Available
+Memory: 31.77 GB Total, 13.54 GB Available
 .NET SDK 11.0.100
   [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
   Job-WNYEYB : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
@@ -25,16 +25,16 @@ Memory: 31.77 GB Total, 15.97 GB Available
 </code></pre>
 
 <table>
-<thead><tr><th>Method                                                                    </th><th>Runtime</th><th>Mean   </th><th>Error  </th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Allocated</th>
+<thead><tr><th>Method                                                                    </th><th>Runtime</th><th>Mean   </th><th>Error  </th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>&#39;MathEvaluator evaluation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 10.0</td><td>613.34 ns</td><td>10.646 ns</td><td>6.335 ns</td><td>0.0181</td><td>-</td><td>584 B</td>
-</tr><tr><td>&#39;MathEvaluator compilation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 10.0</td><td>404,524.75 ns</td><td>2,518.406 ns</td><td>1,498.663 ns</td><td>-</td><td>-</td><td>8904 B</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler compilation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 10.0</td><td>7,471.27 ns</td><td>226.933 ns</td><td>135.044 ns</td><td>0.2594</td><td>0.2441</td><td>8439 B</td>
-</tr><tr><td>&#39;MathEvaluator invoke fn(a)&#39;</td><td>.NET 10.0</td><td>66.69 ns</td><td>1.165 ns</td><td>0.770 ns</td><td>0.0010</td><td>-</td><td>32 B</td>
-</tr><tr><td>&#39;MathEvaluator evaluation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 11.0</td><td>594.85 ns</td><td>7.361 ns</td><td>4.869 ns</td><td>0.0191</td><td>-</td><td>608 B</td>
-</tr><tr><td>&#39;MathEvaluator compilation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 11.0</td><td>849,431.26 ns</td><td>10,748.238 ns</td><td>7,109.294 ns</td><td>-</td><td>-</td><td>8928 B</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler compilation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 11.0</td><td>7,220.31 ns</td><td>200.472 ns</td><td>132.600 ns</td><td>0.2747</td><td>0.2670</td><td>8648 B</td>
-</tr><tr><td>&#39;MathEvaluator invoke fn(a)&#39;</td><td>.NET 11.0</td><td>68.22 ns</td><td>0.960 ns</td><td>0.502 ns</td><td>0.0010</td><td>-</td><td>32 B</td>
+</thead><tbody><tr><td>&#39;MathEvaluator evaluation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 10.0</td><td>658.32 ns</td><td>7.468 ns</td><td>4.444 ns</td><td>0.0191</td><td>0.0010</td><td>0.0010</td><td>-</td>
+</tr><tr><td>&#39;MathEvaluator compilation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 10.0</td><td>417,021.50 ns</td><td>10,186.501 ns</td><td>6,061.823 ns</td><td>-</td><td>-</td><td>-</td><td>8904 B</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler compilation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 10.0</td><td>7,157.08 ns</td><td>139.153 ns</td><td>82.808 ns</td><td>0.2213</td><td>0.2136</td><td>-</td><td>8439 B</td>
+</tr><tr><td>&#39;MathEvaluator invoke fn(a)&#39;</td><td>.NET 10.0</td><td>67.32 ns</td><td>1.185 ns</td><td>0.705 ns</td><td>0.0008</td><td>-</td><td>-</td><td>32 B</td>
+</tr><tr><td>&#39;MathEvaluator evaluation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 11.0</td><td>636.82 ns</td><td>33.107 ns</td><td>19.701 ns</td><td>0.0162</td><td>-</td><td>-</td><td>608 B</td>
+</tr><tr><td>&#39;MathEvaluator compilation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 11.0</td><td>837,955.54 ns</td><td>9,380.561 ns</td><td>4,906.215 ns</td><td>-</td><td>-</td><td>-</td><td>8928 B</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler compilation: sin(a) * arctan(4i)/(1 - 6i)&#39;</td><td>.NET 11.0</td><td>7,057.41 ns</td><td>159.941 ns</td><td>105.791 ns</td><td>0.2289</td><td>0.2213</td><td>-</td><td>8647 B</td>
+</tr><tr><td>&#39;MathEvaluator invoke fn(a)&#39;</td><td>.NET 11.0</td><td>67.96 ns</td><td>1.042 ns</td><td>0.689 ns</td><td>0.0008</td><td>-</td><td>-</td><td>32 B</td>
 </tr></tbody></table>
 </body>
 </html>

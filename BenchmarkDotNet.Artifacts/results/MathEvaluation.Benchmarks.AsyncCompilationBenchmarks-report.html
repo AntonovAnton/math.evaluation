@@ -15,7 +15,7 @@
 <pre><code>
 BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26300.10075)
 11th Gen Intel Core i7-11800H 2.30GHz, 1 CPU, 16 logical and 8 physical cores
-Memory: 31.77 GB Total, 15.97 GB Available
+Memory: 31.77 GB Total, 13.54 GB Available
 .NET SDK 11.0.100
   [Host]     : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v4
   Job-WNYEYB : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v4
@@ -27,18 +27,18 @@ Memory: 31.77 GB Total, 15.97 GB Available
 <table>
 <thead><tr><th>Method                                                                             </th><th>Runtime</th><th>Mean    </th><th>Error   </th><th>StdDev </th><th>Gen0</th><th>Gen1</th><th>Allocated</th>
 </tr>
-</thead><tbody><tr><td>&#39;MathEvaluator: Compile &quot;priceSync(x) * qty + taxSync(priceSync(x))&quot;&#39;</td><td>.NET 10.0</td><td>194,078.284 ns</td><td>3,725.2410 ns</td><td>2,464.0163 ns</td><td>0.2441</td><td>-</td><td>8023 B</td>
-</tr><tr><td>&#39;MathEvaluator: CompileAsyncFunc &quot;price(x) * qty + tax(price(x))&quot;&#39;</td><td>.NET 10.0</td><td>976,360.981 ns</td><td>15,774.8816 ns</td><td>9,387.3790 ns</td><td>-</td><td>-</td><td>30690 B</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: CompileAsyncFunc &quot;price(x) * qty + tax(price(x))&quot;&#39;</td><td>.NET 10.0</td><td>25,027.488 ns</td><td>121.6219 ns</td><td>63.6106 ns</td><td>0.4883</td><td>0.4578</td><td>15292 B</td>
-</tr><tr><td>&#39;MathEvaluator: fn(variables), sync functions&#39;</td><td>.NET 10.0</td><td>7.230 ns</td><td>0.0396 ns</td><td>0.0236 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>&#39;MathEvaluator: await fn(variables), completed async functions&#39;</td><td>.NET 10.0</td><td>1,866.101 ns</td><td>11.2315 ns</td><td>7.4289 ns</td><td>0.0134</td><td>-</td><td>464 B</td>
-</tr><tr><td>&#39;MathEvaluator: await fn(variables), yielding async functions&#39;</td><td>.NET 10.0</td><td>6,802.179 ns</td><td>184.3756 ns</td><td>121.9530 ns</td><td>0.0381</td><td>-</td><td>1354 B</td>
-</tr><tr><td>&#39;MathEvaluator: Compile &quot;priceSync(x) * qty + taxSync(priceSync(x))&quot;&#39;</td><td>.NET 11.0</td><td>182,209.736 ns</td><td>3,087.1375 ns</td><td>2,041.9503 ns</td><td>0.2441</td><td>-</td><td>8047 B</td>
-</tr><tr><td>&#39;MathEvaluator: CompileAsyncFunc &quot;price(x) * qty + tax(price(x))&quot;&#39;</td><td>.NET 11.0</td><td>989,266.094 ns</td><td>13,369.1760 ns</td><td>8,842.8821 ns</td><td>-</td><td>-</td><td>30738 B</td>
-</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: CompileAsyncFunc &quot;price(x) * qty + tax(price(x))&quot;&#39;</td><td>.NET 11.0</td><td>24,755.150 ns</td><td>336.6033 ns</td><td>222.6423 ns</td><td>0.4883</td><td>0.4578</td><td>15351 B</td>
-</tr><tr><td>&#39;MathEvaluator: fn(variables), sync functions&#39;</td><td>.NET 11.0</td><td>7.200 ns</td><td>0.1001 ns</td><td>0.0662 ns</td><td>-</td><td>-</td><td>-</td>
-</tr><tr><td>&#39;MathEvaluator: await fn(variables), completed async functions&#39;</td><td>.NET 11.0</td><td>1,867.818 ns</td><td>42.1555 ns</td><td>27.8833 ns</td><td>0.0134</td><td>-</td><td>440 B</td>
-</tr><tr><td>&#39;MathEvaluator: await fn(variables), yielding async functions&#39;</td><td>.NET 11.0</td><td>4,484.888 ns</td><td>221.0604 ns</td><td>146.2178 ns</td><td>0.0381</td><td>-</td><td>1292 B</td>
+</thead><tbody><tr><td>&#39;MathEvaluator: Compile &quot;priceSync(x) * qty + taxSync(priceSync(x))&quot;&#39;</td><td>.NET 10.0</td><td>187,540.137 ns</td><td>2,005.0364 ns</td><td>1,193.1650 ns</td><td>-</td><td>-</td><td>8000 B</td>
+</tr><tr><td>&#39;MathEvaluator: CompileAsyncFunc &quot;price(x) * qty + tax(price(x))&quot;&#39;</td><td>.NET 10.0</td><td>955,320.996 ns</td><td>8,482.7006 ns</td><td>5,610.7812 ns</td><td>-</td><td>-</td><td>30690 B</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: CompileAsyncFunc &quot;price(x) * qty + tax(price(x))&quot;&#39;</td><td>.NET 10.0</td><td>21,928.907 ns</td><td>350.7758 ns</td><td>232.0164 ns</td><td>0.3967</td><td>0.3662</td><td>15292 B</td>
+</tr><tr><td>&#39;MathEvaluator: fn(variables), sync functions&#39;</td><td>.NET 10.0</td><td>7.245 ns</td><td>0.0528 ns</td><td>0.0276 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>&#39;MathEvaluator: await fn(variables), completed async functions&#39;</td><td>.NET 10.0</td><td>1,819.307 ns</td><td>20.5747 ns</td><td>12.2437 ns</td><td>0.0114</td><td>-</td><td>464 B</td>
+</tr><tr><td>&#39;MathEvaluator: await fn(variables), yielding async functions&#39;</td><td>.NET 10.0</td><td>3,352.928 ns</td><td>55.0683 ns</td><td>36.4243 ns</td><td>0.0191</td><td>-</td><td>829 B</td>
+</tr><tr><td>&#39;MathEvaluator: Compile &quot;priceSync(x) * qty + taxSync(priceSync(x))&quot;&#39;</td><td>.NET 11.0</td><td>177,496.883 ns</td><td>2,019.0919 ns</td><td>1,201.5292 ns</td><td>-</td><td>-</td><td>8024 B</td>
+</tr><tr><td>&#39;MathEvaluator: CompileAsyncFunc &quot;price(x) * qty + tax(price(x))&quot;&#39;</td><td>.NET 11.0</td><td>962,275.254 ns</td><td>10,125.3899 ns</td><td>6,697.3185 ns</td><td>-</td><td>-</td><td>30738 B</td>
+</tr><tr><td>&#39;MathEvaluator.FastExpressionCompiler: CompileAsyncFunc &quot;price(x) * qty + tax(price(x))&quot;&#39;</td><td>.NET 11.0</td><td>22,154.707 ns</td><td>469.6398 ns</td><td>279.4751 ns</td><td>0.3967</td><td>0.3662</td><td>15348 B</td>
+</tr><tr><td>&#39;MathEvaluator: fn(variables), sync functions&#39;</td><td>.NET 11.0</td><td>7.443 ns</td><td>0.2061 ns</td><td>0.1363 ns</td><td>-</td><td>-</td><td>-</td>
+</tr><tr><td>&#39;MathEvaluator: await fn(variables), completed async functions&#39;</td><td>.NET 11.0</td><td>2,011.679 ns</td><td>9.6702 ns</td><td>5.0577 ns</td><td>0.0114</td><td>-</td><td>440 B</td>
+</tr><tr><td>&#39;MathEvaluator: await fn(variables), yielding async functions&#39;</td><td>.NET 11.0</td><td>2,971.580 ns</td><td>35.9404 ns</td><td>21.3875 ns</td><td>0.0191</td><td>-</td><td>825 B</td>
 </tr></tbody></table>
 </body>
 </html>

@@ -1,4 +1,5 @@
 #if NET11_0_OR_GREATER
+
 using MathTrigonometric;
 
 #pragma warning disable IDE0130 // Namespace does not match folder structure
@@ -337,4 +338,5 @@ public class ComplexScientificMathContext<T> : ScientificMathContext
         #endregion
     }
 }
+
 #endif

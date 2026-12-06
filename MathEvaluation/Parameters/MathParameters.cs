@@ -331,30 +331,30 @@ public sealed class MathParameters
             switch (pair)
             {
                 case DictionaryEntry dictEntry:
-                    {
-                        if (dictEntry.Key is not string key)
-                            throw new NotSupportedException("Only string keys are supported in the dictionary.");
+                {
+                    if (dictEntry.Key is not string key)
+                        throw new NotSupportedException("Only string keys are supported in the dictionary.");
 
-                        var propertyType = dictEntry.Value?.GetType();
-                        BindProperty(propertyType, key, dictEntry.Value, true);
-                        break;
-                    }
+                    var propertyType = dictEntry.Value?.GetType();
+                    BindProperty(propertyType, key, dictEntry.Value, true);
+                    break;
+                }
                 default:
-                    {
-                        var pairType = pair.GetType();
-                        var keyProperty = pairType.GetProperty("Key");
-                        var valueProperty = pairType.GetProperty("Value");
-                        if (keyProperty == null || valueProperty == null)
-                            throw new NotSupportedException("The provided parameters object must implement IDictionary<TKey, TValue> with string keys.");
+                {
+                    var pairType = pair.GetType();
+                    var keyProperty = pairType.GetProperty("Key");
+                    var valueProperty = pairType.GetProperty("Value");
+                    if (keyProperty == null || valueProperty == null)
+                        throw new NotSupportedException("The provided parameters object must implement IDictionary<TKey, TValue> with string keys.");
 
-                        var keyObj = keyProperty.GetValue(pair);
-                        var valueObj = valueProperty.GetValue(pair);
-                        if (keyObj is not string key)
-                            throw new NotSupportedException("Only string keys are supported in the dictionary.");
+                    var keyObj = keyProperty.GetValue(pair);
+                    var valueObj = valueProperty.GetValue(pair);
+                    if (keyObj is not string key)
+                        throw new NotSupportedException("Only string keys are supported in the dictionary.");
 
-                        BindProperty(valueProperty.PropertyType, key, valueObj, true);
-                        break;
-                    }
+                    BindProperty(valueProperty.PropertyType, key, valueObj, true);
+                    break;
+                }
             }
         }
     }
@@ -400,16 +400,16 @@ public sealed class MathParameters
                 BindAsyncFunction(boolAsyncFn, key);
                 break;
             default:
+            {
+                propertyType ??= value.GetType();
+                if (RuntimeFeature.IsDynamicCodeSupported && propertyType.IsNumberBaseType())
                 {
-                    propertyType ??= value.GetType();
-                    if (RuntimeFeature.IsDynamicCodeSupported && propertyType.IsNumberBaseType())
-                    {
-                        BindVariable(key, (dynamic)value, isDictionaryItem);
-                        return;
-                    }
-
-                    throw propertyType.CreateNotSupportedException(key);
+                    BindVariable(key, (dynamic)value, isDictionaryItem);
+                    return;
                 }
+
+                throw propertyType.CreateNotSupportedException(key);
+            }
         }
     }
 
@@ -443,10 +443,10 @@ public sealed class MathParameters
                 BindAsyncFunction(boolAsyncFn, key);
                 break;
             default:
-                {
-                    var propertyType = value.GetType();
-                    throw propertyType.CreateNotSupportedException(key);
-                }
+            {
+                var propertyType = value.GetType();
+                throw propertyType.CreateNotSupportedException(key);
+            }
         }
     }
 

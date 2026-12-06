@@ -300,7 +300,7 @@ internal class MathCompatibleOperator : MathEntity
             OperatorType.GreaterThan => GreaterThan(left, right),
             OperatorType.GreaterThanOrEqual => GreaterThanOrEqual(left, right),
 
-            _ => throw new NotImplementedException()
+            _ => throw new NotImplementedException("The specified operator is not implemented for the given types.")
         };
     }
 
@@ -330,7 +330,7 @@ internal class MathCompatibleOperator : MathEntity
             OperatorType.LessThanOrEqual => ConvertToDouble(left) <= ConvertToDouble(right) ? Complex.One : default,
             OperatorType.GreaterThan => ConvertToDouble(left) > ConvertToDouble(right) ? Complex.One : default,
             OperatorType.GreaterThanOrEqual => ConvertToDouble(left) >= ConvertToDouble(right) ? Complex.One : default,
-            _ => throw new NotImplementedException()
+            _ => throw new NotImplementedException("The specified operator is not implemented for the given types.")
         };
 
     [RequiresUnreferencedCode("Building expressions requires reflection which may access trimmed properties")]
@@ -342,11 +342,11 @@ internal class MathCompatibleOperator : MathEntity
         {
             case OperatorType.LogicalConditionalAnd or OperatorType.LogicalAnd
                 or OperatorType.LogicalConditionalOr or OperatorType.LogicalOr or OperatorType.LogicalXor:
-                left = Expression.NotEqual(left, Expression.Default(left.Type)).Reduce();
-                right = Expression.NotEqual(right, Expression.Default(right.Type)).Reduce();
+                left = Expression.NotEqual(left, Expression.Default(left.Type));
+                right = Expression.NotEqual(right, Expression.Default(right.Type));
                 break;
             case OperatorType.LogicalNot or OperatorType.LogicalNegation:
-                right = Expression.NotEqual(right, Expression.Default(right.Type)).Reduce();
+                right = Expression.NotEqual(right, Expression.Default(right.Type));
                 break;
             case OperatorType.Power when typeof(TResult) == typeof(BigInteger):
                 left = BuildConvert<BigInteger>(left);
@@ -359,17 +359,17 @@ internal class MathCompatibleOperator : MathEntity
 #if NET11_0_OR_GREATER
             case OperatorType.LessThan or OperatorType.LessThanOrEqual or OperatorType.GreaterThan or OperatorType.GreaterThanOrEqual
                 when IsGenericComplex(typeof(TResult)):
-            {
-                //it compares the real parts in their own precision, the imaginary parts have to be zero
-                Func<TResult, TResult, TResult> compareFn = type switch
                 {
-                    OperatorType.LessThan => LessThan,
-                    OperatorType.LessThanOrEqual => LessThanOrEqual,
-                    OperatorType.GreaterThan => GreaterThan,
-                    _ => GreaterThanOrEqual
-                };
-                return Expression.Invoke(Expression.Constant(compareFn), BuildConvert<TResult>(left), BuildConvert<TResult>(right));
-            }
+                    //it compares the real parts in their own precision, the imaginary parts have to be zero
+                    Func<TResult, TResult, TResult> compareFn = type switch
+                    {
+                        OperatorType.LessThan => LessThan,
+                        OperatorType.LessThanOrEqual => LessThanOrEqual,
+                        OperatorType.GreaterThan => GreaterThan,
+                        _ => GreaterThanOrEqual
+                    };
+                    return Expression.Invoke(Expression.Constant(compareFn), BuildConvert<TResult>(left), BuildConvert<TResult>(right));
+                }
 #endif
             case OperatorType.Modulo or OperatorType.LessThan or OperatorType.LessThanOrEqual or OperatorType.GreaterThan or OperatorType.GreaterThanOrEqual
                 when typeof(TResult) == typeof(Complex):
@@ -410,10 +410,10 @@ internal class MathCompatibleOperator : MathEntity
                 break;
         }
 
-        var expression = type is OperatorType.LogicalNot or OperatorType.LogicalNegation or OperatorType.BitwiseNegation or OperatorType.Negate
+        Expression expression = type is OperatorType.LogicalNot or OperatorType.LogicalNegation or OperatorType.BitwiseNegation or OperatorType.Negate
             ? Expression.MakeUnary(ExpressionTypeByOperatorType[type], right, null!)
-                .Reduce() // null is okay here because the type is not needed for these operators
-            : Expression.MakeBinary(ExpressionTypeByOperatorType[type], left, right).Reduce();
+            // null is okay here because the type is not needed for these operators
+            : Expression.MakeBinary(ExpressionTypeByOperatorType[type], left, right);
 
         return BuildConvert<TResult>(expression);
     }

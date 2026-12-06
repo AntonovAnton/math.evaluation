@@ -1,4 +1,5 @@
 #if NET11_0_OR_GREATER
+
 namespace MathEvaluation;
 
 public partial class MathExpression
@@ -230,7 +231,7 @@ public partial class MathExpression
         if (expression.IsDefault<Complex<T>>())
             MathString.ThrowExceptionIfNotEvaluated(isOperand, start, i);
 
-        return expression.Reduce();
+        return expression;
     }
 
     [RequiresUnreferencedCode("Building expressions requires reflection which may access trimmed properties")]
@@ -240,4 +241,5 @@ public partial class MathExpression
         where T : struct, IFloatingPointIeee754<T>, IMinMaxValue<T>
         => mathExpression.BuildComplex<T>(ref i, depth, separator, closingSymbol, precedence, isOperand);
 }
+
 #endif
